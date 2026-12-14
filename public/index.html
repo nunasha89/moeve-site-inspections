@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Site Inspection Tracker</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:720px;margin:2rem auto;padding:0 1rem;color:#1b1f24}
+    h1{font-size:1.4rem}
+    form{display:grid;gap:.5rem;margin:1rem 0}
+    input,button{padding:.6rem;font-size:1rem}
+    button{background:#0a5cff;color:#fff;border:0;border-radius:6px;cursor:pointer}
+    li{padding:.6rem 0;border-bottom:1px solid #e5e7eb}
+    .tag{font-size:.75rem;padding:.1rem .5rem;border-radius:99px;background:#eef2ff}
+  </style>
+</head>
+<body>
+  <h1>Site Inspection Tracker</h1>
+  <p>Built by a citizen developer with Claude. Log an inspection and review open items.</p>
+  <form id="f">
+    <input name="site" placeholder="Site, e.g. Station 014 Madrid" required>
+    <input name="inspector" placeholder="Inspector" required>
+    <input name="note" placeholder="Note">
+    <button>Log inspection</button>
+  </form>
+  <ul id="list"></ul>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: site-inspection-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: site-inspection-tracker
+  template:
+    metadata:
+      labels:
+        app: site-inspection-tracker
+    spec:
+      containers:
+        - name: app
+          image: site-inspection-tracker:latest
+          ports:
+            - containerPort: 3000
