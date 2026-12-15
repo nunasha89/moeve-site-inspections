@@ -17,6 +17,24 @@ function request(server, method, path, body) {
   });
 }
 
+test("report endpoint serves reports and rejects traversal", async () => {
+  const server = app.listen(0);
+  try {
+    const ok = await request(server, "GET", "/api/report?name=madrid-014.txt");
+    assert.strictEqual(ok.status, 200);
+    const missing = await request(server, "GET", "/api/report");
+    assert.strictEqual(missing.status, 400);
+    const up = await request(server, "GET", "/api/report?name=" + encodeURIComponent("../package.json"));
+    assert.strictEqual(up.status, 400);
+    const abs = await request(server, "GET", "/api/report?name=" + encodeURIComponent("/etc/passwd"));
+    assert.strictEqual(abs.status, 400);
+    const arr = await request(server, "GET", "/api/report?name=a&name=b");
+    assert.strictEqual(arr.status, 400);
+  } finally {
+    server.close();
+  }
+});
+
 test("health, list and create work", async () => {
   const server = app.listen(0);
   try {
