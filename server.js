@@ -41,7 +41,15 @@ app.get("/api/ping", (req, res) => {
 
 // SEEDED ISSUE 3: path traversal (user controls the file path)
 app.get("/api/report", (req, res) => {
-  const file = path.join(__dirname, "reports", req.query.name);
+  const name = req.query.name;
+  if (typeof name !== "string" || name === "" || name.includes("\0")) {
+    return res.status(400).json({ error: "invalid report name" });
+  }
+  const baseDir = path.resolve(__dirname, "reports");
+  const file = path.resolve(baseDir, name);
+  if (!file.startsWith(baseDir + path.sep)) {
+    return res.status(400).json({ error: "invalid report name" });
+  }
   fs.readFile(file, "utf8", (err, data) => {
     if (err) return res.status(404).json({ error: "not found" });
     res.type("text").send(data);
