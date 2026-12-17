@@ -24,10 +24,13 @@ test("report endpoint serves reports and rejects path traversal", async () => {
     assert.strictEqual(ok.status, 200);
     const missing = await request(server, "GET", "/api/report?name=nope.txt");
     assert.strictEqual(missing.status, 404);
-    for (const name of ["../package.json", "..%2Fpackage.json", "%2Fetc%2Fpasswd", "..%2Freports%2Fmadrid-014.txt"]) {
+    for (const name of ["../package.json", "..%2Fpackage.json", "%2Fetc%2Fpasswd", "..%2Freports%2F..%2Fpackage.json"]) {
       const res = await request(server, "GET", "/api/report?name=" + name);
       assert.strictEqual(res.status, 400, name);
     }
+    // Normalizes back inside the reports directory, so it is legitimately served.
+    const inDir = await request(server, "GET", "/api/report?name=..%2Freports%2Fmadrid-014.txt");
+    assert.strictEqual(inDir.status, 200);
     assert.strictEqual((await request(server, "GET", "/api/report")).status, 400);
   } finally {
     server.close();
