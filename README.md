@@ -1,7 +1,7 @@
 # Site Inspection Tracker
 
 A small app built with Claude as a citizen developer would: log site inspections and review open items.
-It is the sample app for the Harness golden-path demo (Moeve / Talan workshop).
+It is the sample app for the Harness golden-path demo .
 
 Run it:
 
