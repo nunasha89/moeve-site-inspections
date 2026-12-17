@@ -39,9 +39,18 @@ app.get("/api/ping", (req, res) => {
   });
 });
 
-// SEEDED ISSUE 3: path traversal (user controls the file path)
+// Report files are served only from the reports directory; traversal is rejected.
+const REPORTS_DIR = path.resolve(__dirname, "reports");
+
 app.get("/api/report", (req, res) => {
-  const file = path.join(__dirname, "reports", req.query.name);
+  const name = req.query.name;
+  if (typeof name !== "string" || name === "" || name.includes("\0")) {
+    return res.status(400).json({ error: "invalid report name" });
+  }
+  const file = path.resolve(REPORTS_DIR, name);
+  if (!file.startsWith(REPORTS_DIR + path.sep)) {
+    return res.status(400).json({ error: "invalid report name" });
+  }
   fs.readFile(file, "utf8", (err, data) => {
     if (err) return res.status(404).json({ error: "not found" });
     res.type("text").send(data);
